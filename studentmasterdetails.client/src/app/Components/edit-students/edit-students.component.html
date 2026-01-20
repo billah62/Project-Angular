@@ -1,0 +1,109 @@
+<div class="container mt-5">
+
+  <!-- Student Form -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Student Form</h4>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <label for="name" class="form-label">Name</label>
+          <input [(ngModel)]="studentObj.name" type="text" id="name" name="name" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label for="rollNo" class="form-label">Roll No</label>
+          <input [(ngModel)]="studentObj.rollNo" type="text" id="rollNo" name="rollNo" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <label for="age" class="form-label">Age</label>
+          <input [(ngModel)]="studentObj.age" type="number" id="age" name="age" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <label for="gender" class="form-label">Gender</label>
+          <input [(ngModel)]="studentObj.gender" type="text" id="gender" name="gender" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <label for="isActive" class="form-label">Active</label><br>
+          <input [(ngModel)]="studentObj.isActive" type="checkbox" id="isActive" name="isActive" class="form-check-input">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <label for="admissionDate" class="form-label">Admission Date</label>
+          <input [(ngModel)]="studentObj.admissionDate" type="date" id="admissionDate" name="admissionDate" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label for="imagePath" class="form-label">Image</label>
+          <input type="file" (change)="onFileChange($event)" class="form-control">
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button (click)="studentObj.studentID === 0 ? addStudent() : updateStudent()"
+                  class="btn btn-success w-100">
+            {{ studentObj.studentID === 0 ? 'Add Student' : 'Update Student' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student List -->
+  <div *ngIf="studentList.length > 0" class="card mt-4 shadow-sm">
+    <div class="card-header bg-secondary text-white">
+      <h4 class="mb-0">Student List</h4>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Active</th>
+            <th>Admission Date</th>
+            <th>Image</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of studentList">
+            <td>{{ item.name }}</td>
+            <td>{{ item.rollNo }}</td>
+            <td>{{ item.age }}</td>
+            <td>{{ item.gender }}</td>
+            <td>{{ item.isActive ? 'Yes' : 'No' }}</td>
+            <td>{{ item.admissionDate | date:'mediumDate' }}</td>
+            <td>
+              <img *ngIf="item.imagePath" [src]="'https://localhost:7211' + item.imagePath" width="60" height="60">
+            </td>
+            <td>
+              <button (click)="selectStudent(item)" class="btn btn-warning btn-sm me-2">Edit</button>
+              <button (click)="deleteStudent(item)" class="btn btn-danger btn-sm">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Class Update -->
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Class</h4>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-9">
+          <label for="className" class="form-label">Class Name</label>
+          <input [(ngModel)]="classObj.className" type="text" id="className" name="className" class="form-control">
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button (click)="updateStudentClass()" class="btn btn-primary w-100">Update Class</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,125 @@
+<div class="container">
+  <div class="row">
+    <!-- Add New Student Form -->
+    <div class="col-12 mb-4">
+      <div class="card border-secondary shadow-sm">
+        <div class="card-header bg-secondary text-white">
+          <legend>Add New Student</legend>
+        </div>
+        <div class="card-body bg-light">
+          <div class="row">
+            <div class="col-3">
+              <label for="name" class="form-label">Name</label>
+              <input [(ngModel)]="studentObj.name" type="text" id="name" name="name" class="form-control" placeholder="Enter Student Name">
+            </div>
+            <div class="col-3">
+              <label for="rollNo" class="form-label">Roll No</label>
+              <input [(ngModel)]="studentObj.rollNo" type="text" id="rollNo" name="rollNo" class="form-control" placeholder="Enter Roll No">
+            </div>
+            <div class="col-3">
+              <label for="age" class="form-label">Age</label>
+              <input [(ngModel)]="studentObj.age" type="number" id="age" name="age" class="form-control" placeholder="Enter Age">
+            </div>
+            <div class="col-3">
+              <label for="gender" class="form-label">Gender</label>
+              <select [(ngModel)]="studentObj.gender" id="gender" name="gender" class="form-select">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-3">
+              <label for="classID" class="form-label">Class ID</label>
+              <input [(ngModel)]="studentObj.classID" type="number" id="classID" name="classID" class="form-control" placeholder="Enter Class ID">
+            </div>
+            <div class="col-3">
+              <label for="isActive" class="form-label">Active</label><br>
+              <input [(ngModel)]="studentObj.isActive" type="checkbox" id="isActive" name="isActive" class="form-check-input">
+            </div>
+            <div class="col-3">
+              <label for="admissionDate" class="form-label">Admission Date</label>
+              <input [(ngModel)]="studentObj.admissionDate" type="date" id="admissionDate" name="admissionDate" class="form-control">
+            </div>
+            <div class="col-3">
+              <label for="imagePath" class="form-label">Image</label>
+              <input type="file" (change)="onFileChange($event)" class="form-control">
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-3">
+              <button (click)="addStudent()" class="btn btn-primary mt-4 w-100">Add Student</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student List Table -->
+    <div class="col-12" *ngIf="studentList.length > 0">
+      <div class="card border-secondary shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <legend>Student List</legend>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-bordered table-striped table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Class ID</th>
+                <th>Active</th>
+                <th>Admission Date</th>
+                <th>Image</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of studentList">
+                <td>{{ s.rollNo }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.age }}</td>
+                <td>{{ s.gender }}</td>
+                <td>{{ s.classID }}</td>
+                <td>{{ s.isActive ? 'Yes' : 'No' }}</td>
+                <td>{{ s.admissionDate | date:'mediumDate' }}</td>
+                <td>
+                  <img *ngIf="s.imagePath" [src]="'https://localhost:7211' + s.imagePath" width="60" height="60">
+                </td>
+                <td>
+                  <button (click)="deleteStudent(s, studentList)" class="btn btn-danger btn-sm">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Class Form -->
+    <div class="col-12 mt-4">
+      <div class="card border-secondary shadow-sm">
+        <div class="card-header bg-info text-white">
+          <legend>Class Info</legend>
+        </div>
+        <div class="card-body bg-light">
+          <div class="row">
+            <div class="col-9">
+              <label for="className" class="form-label">Class Name</label>
+              <input [(ngModel)]="classObj.className" type="text" id="className" name="className" class="form-control" placeholder="Enter Class Name">
+            </div>
+            <div class="col-3">
+              <button (click)="addStudentClass()" type="button" class="btn btn-info mt-4 w-100">Save Class with Students</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

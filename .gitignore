@@ -1,0 +1,62 @@
+# -------------------------
+# Angular (Frontend)
+# -------------------------
+
+# Angular build outputs
+/dist/
+/out-tsc/
+
+# Node.js dependencies
+/node_modules/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.tmp
+*.swp
+
+# -------------------------
+# .NET Core Web API (Backend)
+# -------------------------
+
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# Logs
+*.log
+
+# NuGet packages
+*.nupkg
+packages/
+
+# Backup & temp files
+*.bak
+*.tmp
+*.swp
+
+# Publish output
+publish/
+
+# Environment files
+.env
